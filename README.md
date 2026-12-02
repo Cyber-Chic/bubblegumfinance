@@ -21,7 +21,9 @@ A clean, curated list of educational YouTube videos designed to simplify persona
 ### CONTEXT & STATUS
 * **Bureau:** 2389 Main St, Ste 100, Glastonbury, CT 06033  
 * **Email:** themorearchive@proton.me  
-* **Signal Status:** 🟢 NOMINAL  
+* **Web:** [bio.site./mooresignal](https://bio.site/mooresignal)
+
+***
 
 <div align="center">
 
