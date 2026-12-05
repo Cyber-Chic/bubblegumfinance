@@ -1,225 +1,375 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bubblegum Finance // Archival Curation Index</title>
+  <title>Bubblegum Finance — The Moore Signal Archive LLC</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #090b12;
+      --card: #121626;
+      --card-hover: #181d33;
+      --pink: #ff79c6;
+      --pink-soft: rgba(255, 121, 198, 0.14);
+      --gold: #ffd166;
+      --mint: #6ee7b7;
+      --cyan: #7dd3fc;
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --border: rgba(255, 121, 198, 0.28);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: 'Courier New', Courier, monospace;
-      background: linear-gradient(135deg, #1a1a2e 0%, #83a4d4 50%, #e247ce 100%);
-      background-attachment: fixed;
-      color: white;
-      padding-bottom: 80px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 121, 198, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(125, 211, 252, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 28px 16px 56px;
     }
 
-    .disclaimer-banner {
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 20px;
+    .wrap { max-width: 1020px; margin: 0 auto; }
+
+    header {
       text-align: center;
-      font-size: 0.9rem;
-      line-height: 1.4;
+      margin-bottom: 24px;
     }
 
-    .disclaimer-banner a {
-      color: #ff79c6;
-      text-decoration: underline;
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink);
+      background: var(--pink-soft);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .grid-container {
+    h1.page-title {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ff79c6, #ffd166, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
+
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 25px;
-      padding: 40px 20px;
-      max-width: 1200px;
-      margin: 0 auto;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      transition: 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--pink-soft);
+      transform: translateY(-1px);
+    }
+
+    .disclaimer-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pink);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .disclaimer-banner strong { color: var(--gold); }
+    .disclaimer-banner em { color: #94a3b8; font-size: 0.82rem; display: block; margin-top: 8px; }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      flex: 1 1 calc(25% - 25px);
-      min-width: 220px;
-      max-width: 280px;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px 16px;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .card h1 {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 15px;
-      padding: 15px 10px;
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #fff;
-      text-shadow: 0 0 10px rgba(226, 71, 206, 0.8);
-      margin-bottom: 15px;
-      min-height: 70px;
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+      background: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .badge-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      background: var(--pink-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .play-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .svg-box {
+      width: 68px;
+      height: 68px;
+      margin: 4px auto 14px;
+      border-radius: 18px;
+      background: rgba(255, 121, 198, 0.08);
+      border: 1px solid rgba(255, 121, 198, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.3s;
     }
 
-    .card:hover h1 {
-      background: rgba(226, 71, 206, 0.2);
-      border: 1px solid #e247ce;
-      box-shadow: 0 0 20px rgba(226, 71, 206, 0.5);
-      transform: translateY(-3px);
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 6px;
     }
 
-    .card img {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      transition: 0.4s;
-      filter: grayscale(30%) brightness(0.9);
-    }
-
-    .card:hover img {
-      filter: grayscale(0%) brightness(1.1);
-      border: 2px solid #e247ce;
-      box-shadow: 0 0 25px #e247ce;
+    .card p {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: center;
     }
 
     .status-bar {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      background: rgba(0,0,0,0.9);
-      padding: 12px;
-      text-align: center;
-      font-size: 0.8rem;
-      letter-spacing: 3px;
+      margin-top: 34px;
+      padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .status-bar a {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: 700;
     }
   </style>
 </head>
-
 <body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Zero-Jargon Money Index</div>
+      <h1 class="page-title">🫧 Bubblegum Finance</h1>
+      <p class="tagline">Bite-sized, beginner-friendly video clips to take the fear out of saving, retirement accounts, and index investing.</p>
+      <nav class="top-nav">
+        <a href="https://github.io" class="nav-pill">🌐 Studio Hub</a>
+        <a href="https://github.io" class="nav-pill">✨ 3D Cosmos</a>
+        <a href="https://bio.site" class="nav-pill">🔗 Bio Site</a>
+      </nav>
+    </header>
 
-  <div class="disclaimer-banner">
-    <strong>About This Index:</strong> Bubblegum Finance curates free, beginner-friendly videos to make basic financial literacy topics—like saving and the future—easier to explore.
-    <br><br>
-    <em>Disclaimer: Shared by The Moore Signal Archive LLC strictly for educational purposes. We are not licensed financial advisors, and nothing here is financial, tax, or legal advice. Linked videos belong to their creators—always do your own research first!</em>
+    <div class="disclaimer-banner">
+      <strong>About This Index:</strong> Bubblegum Finance curates free, beginner-friendly videos to make core personal finance topics—like retirement accounts, employer matches, and index funds—easy to explore in minutes.
+      <em>Disclaimer: Shared by The Moore Signal Archive LLC strictly for educational purposes. We are not licensed financial advisors, and nothing here is financial, tax, or legal advice. Linked videos belong to their creators—always do your own research first!</em>
+    </div>
+
+    <div class="grid-container">
+
+      <!-- Card 1: Target Date Funds -->
+      <a class="card" href="https://youtu.be/tJwaYADIUJA" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">01 // AUTOPILOT</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke="#ffd166"/><circle cx="12" cy="12" r="1.5" fill="#7dd3fc"/>
+          </svg>
+        </div>
+        <h2>Target Date Funds</h2>
+        <p>Set-and-forget funds that adjust automatically over time</p>
+      </a>
+
+      <!-- Card 2: Credit Scores -->
+      <a class="card" href="https://www.youtube.com/watch?v=NBTHO1wrh1Y" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">02 // BASICS</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10" stroke="#ff79c6"/><line x1="6" y1="15" x2="10" y2="15" stroke="#ffd166"/>
+          </svg>
+        </div>
+        <h2>Credit Scores</h2>
+        <p>How credit scores work and what actually moves them</p>
+      </a>
+
+      <!-- Card 3: Roth IRA -->
+      <a class="card" href="https://www.youtube.com/shorts/8LS7pPyyvZ0" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">03 // 60-SEC SHORT</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4" stroke="#ffd166"/>
+          </svg>
+        </div>
+        <h2>Roth IRA</h2>
+        <p>Tax-free retirement growth explained in 60 seconds</p>
+      </a>
+
+      <!-- Card 4: Opening a Roth IRA -->
+      <a class="card" href="https://youtu.be/488hvi74HOI" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">04 // WALKTHROUGH</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7" stroke="#ff79c6"/><line x1="15" y1="12" x2="3" y2="12" stroke="#ff79c6"/>
+          </svg>
+        </div>
+        <h2>Opening a Roth IRA</h2>
+        <p>Step-by-step setup (plus remembering to invest your cash!)</p>
+      </a>
+
+      <!-- Card 5: Types of 401(k)s -->
+      <a class="card" href="https://youtu.be/fEH8hToATFw" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">05 // WORKPLACE</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6" stroke="#7dd3fc"/>
+          </svg>
+        </div>
+        <h2>Types of 401(k)s</h2>
+        <p>Pre-tax vs. Roth workplace plans compared clearly</p>
+      </a>
+
+      <!-- Card 6: 401(k) Investments -->
+      <a class="card" href="https://youtu.be/gnkIdUWXv1U" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">06 // STRATEGY</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z" stroke="#ff79c6"/>
+          </svg>
+        </div>
+        <h2>401(k) Investments</h2>
+        <p>How to pick simple funds inside your employer plan</p>
+      </a>
+
+      <!-- Card 7: 401(k) Matching -->
+      <a class="card" href="https://www.youtube.com/watch?v=ZhQXKgKUTPk&t=8s" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">07 // FREE MONEY</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" stroke="#ff79c6"/><line x1="12" y1="22" x2="12" y2="7" stroke="#6ee7b7"/>
+          </svg>
+        </div>
+        <h2>401(k) Matching</h2>
+        <p>Why capturing your full employer match comes first</p>
+      </a>
+
+      <!-- Card 8: Index Funds -->
+      <a class="card" href="https://youtu.be/WpOtrjnRjXQ" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">08 // CORE</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12" stroke="#ffd166"/>
+          </svg>
+        </div>
+        <h2>Index Funds</h2>
+        <p>Owning a slice of the whole market with low fees</p>
+      </a>
+
+      <!-- Card 9: VTSAX Index Fund -->
+      <a class="card" href="https://youtu.be/gSnpB9umYgE" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">09 // SPOTLIGHT</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h2>VTSAX Index Fund</h2>
+        <p>How a total stock market index fund works in practice</p>
+      </a>
+
+      <!-- Card 10: The Latte Factor Book -->
+      <a class="card" href="https://youtu.be/fYoGeRtviio" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">10 // BOOK CLUB</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" stroke="#ff79c6"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/>
+          </svg>
+        </div>
+        <h2>The Latte Factor Book</h2>
+        <p>Small daily habits that compound into real freedom</p>
+      </a>
+
+      <!-- Card 11: Brokerage Accounts -->
+      <a class="card" href="https://youtu.be/HX3-HkcU51c" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">11 // FLEXIBLE</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" stroke="#ffd166"/>
+          </svg>
+        </div>
+        <h2>Brokerage Accounts</h2>
+        <p>Standard investing accounts with no age lockups</p>
+      </a>
+
+      <!-- Card 12: Mutual Funds vs. ETFs -->
+      <a class="card" href="https://www.youtube.com/watch?v=owBIZffcmF8&ab_channel=JoshuaMayo" target="_blank" rel="noopener">
+        <div class="card-top"><span class="badge-num">12 // COMPARE</span><span class="play-pill">▶ Watch</span></div>
+        <div class="svg-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4" stroke="#ff79c6"/><line x1="6" y1="20" x2="6" y2="14" stroke="#ffd166"/>
+          </svg>
+        </div>
+        <h2>Mutual Funds vs. ETFs</h2>
+        <p>Key differences between index mutual funds and ETFs</p>
+      </a>
+
+    </div>
+
+    <div class="status-bar">
+      STATUS: ARCHIVAL INDEX ONLINE // CURATED BY
+      <a href="https://cyber-chic.github.io/themoorearchive/studio" target="_blank" rel="noopener noreferrer">THE MOORE SIGNAL ARCHIVE LLC</a>
+    </div>
   </div>
-
-  <div class="grid-container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h1>Target Date Funds</h1>
-      <a href="https://youtu.be/tJwaYADIUJA" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/06/pexels-photo-669622.jpeg?w=1200&h=900&crop=1" alt="Target Date Funds">
-      </a>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h1>Credit Scores</h1>
-      <a href="https://www.youtube.com/watch?v=NBTHO1wrh1Y" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/09/pexels-photo-210742.jpeg?w=1200&h=900&crop=1" alt="Credit Scores">
-      </a>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h1>Roth IRA</h1>
-      <a href="https://www.youtube.com/shorts/8LS7pPyyvZ0" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/04/9c6db-bf5eb5d4973f47119364c3e64d067003.jpg?w=1200&h=900&crop=1" alt="Roth IRA">
-      </a>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h1>Opening a Roth IRA</h1>
-      <a href="https://youtu.be/488hvi74HOI" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/04/pexels-photo-210574.jpeg?w=1200&h=900&crop=1" alt="Opening an Account">
-      </a>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h1>Types of 401k's</h1>
-      <a href="https://youtu.be/fEH8hToATFw" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/08/pexels-photo-4386372.jpeg?w=1200&h=900&crop=1" alt="401k Classifications">
-      </a>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h1>401k Investments</h1>
-      <a href="https://youtu.be/gnkIdUWXv1U" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/07/pexels-photo-12969343.jpeg?w=1200&h=900&crop=1" alt="401k Strategy">
-      </a>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h1>401k Matching</h1>
-      <a href="https://www.youtube.com/watch?v=ZhQXKgKUTPk&t=8s" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/08/pexels-photo-186464.jpeg?w=1200&h=900&crop=1" alt="Employer Contribution">
-      </a>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h1>Index Funds</h1>
-      <a href="https://youtu.be/WpOtrjnRjXQ" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/07/pexels-photo-9755390.jpeg?w=1200&h=900&crop=1" alt="Index Tracking">
-      </a>
-    </div>
-
-    <!-- Card 9 -->
-    <div class="card">
-      <h1>VTSAX Index Fund</h1>
-      <a href="https://youtu.be/gSnpB9umYgE" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/07/pexels-photo-187041.jpeg?w=1200&h=900&crop=1" alt="VTSAX Model">
-      </a>
-    </div>
-
-    <!-- Card 10 -->
-    <div class="card">
-      <h1>The Latte Factor Book</h1>
-      <a href="https://youtu.be/fYoGeRtviio" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/04/pexels-photo-1148399.jpeg?w=800&h=600&crop=1" alt="Literature Analysis">
-      </a>
-    </div>
-
-    <!-- Card 11 -->
-    <div class="card">
-      <h1>Brokerage Accounts</h1>
-      <a href="https://youtu.be/HX3-HkcU51c" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/06/pexels-photo-356043.jpeg?w=1200&h=900&crop=1" alt="Account Setup">
-      </a>
-    </div>
-
-    <!-- Card 12 -->
-    <div class="card">
-      <h1>Funds VS ETF's</h1>
-      <a href="https://www.youtube.com/watch?v=owBIZffcmF8&ab_channel=JoshuaMayo" target="_blank">
-        <img src="https://stealthwealth.finance.blog/wp-content/uploads/2022/04/a6018-34aef00a568e4c7db32033c39660ed8d.jpg?w=1200&h=900&crop=1" alt="Asset Vehicle Metrics">
-      </a>
-    </div>
-
-  </div>
-
-  <div class="status-bar">
-    STATUS: ARCHIVAL INDEX ONLINE // CURATED BY 
-    <a href="https://bio.site/mooresignal" style="color: #ff79c6; text-decoration: none;" target="_blank" rel="noopener noreferrer">THE MOORE SIGNAL ARCHIVE LLC</a>
-  </div>
-
 </body>
 </html>
