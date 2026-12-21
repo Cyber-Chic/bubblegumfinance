@@ -12,6 +12,7 @@
       --pink: #ff79c6;
       --pink-soft: rgba(255, 121, 198, 0.14);
       --gold: #ffd166;
+      --gold-soft: rgba(255, 209, 102, 0.14);
       --mint: #6ee7b7;
       --cyan: #7dd3fc;
       --text: #f8fafc;
@@ -68,6 +69,7 @@
       font-size: 0.98rem;
       max-width: 620px;
       margin: 0 auto 18px;
+      text-wrap: balance;
     }
 
     .top-nav {
@@ -103,11 +105,73 @@
       padding: 16px 20px;
       font-size: 0.88rem;
       color: #e2e8f0;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
     }
 
     .disclaimer-banner strong { color: var(--gold); }
     .disclaimer-banner em { color: #94a3b8; font-size: 0.82rem; display: block; margin-top: 8px; }
+
+    /* Companion Pocket Memoir Banner (Chasing Lightning) */
+    .book-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(255, 121, 198, 0.10) 0%, rgba(18, 22, 38, 0.96) 55%, rgba(255, 209, 102, 0.10) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .book-banner-copy { flex: 1; }
+
+    .book-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .book-banner h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .book-banner p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+
+    .book-btn {
+      flex-shrink: 0;
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ffd166 0%, #ff79c6 100%);
+      color: #090b12;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .book-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
 
     .grid-container {
       display: grid;
@@ -191,6 +255,7 @@
       font-size: 0.76rem;
       letter-spacing: 0.08em;
       color: #94a3b8;
+      line-height: 1.6;
     }
 
     .status-bar a {
@@ -198,7 +263,94 @@
       text-decoration: none;
       font-weight: 700;
     }
+
+    /* Mobile-Only Polish (Desktop stays untouched) */
+    @media (max-width: 560px) {
+      body {
+        padding: 20px 12px 44px;
+      }
+
+      .tagline {
+        font-size: 0.9rem;
+        padding: 0 6px;
+      }
+
+      .top-nav {
+        gap: 8px;
+      }
+
+      .nav-pill {
+        font-size: 0.74rem;
+        padding: 6px 12px;
+      }
+
+      .disclaimer-banner {
+        padding: 14px 15px;
+        font-size: 0.83rem;
+      }
+
+      .book-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        gap: 12px;
+      }
+
+      .book-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        padding: 14px 11px;
+        border-radius: 14px;
+      }
+
+      .card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+
+      .badge-num {
+        font-size: 0.62rem;
+        padding: 2px 7px;
+      }
+
+      .play-pill {
+        font-size: 0.68rem;
+      }
+
+      .svg-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        margin: 2px auto 10px;
+      }
+
+      .svg-box svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .card h2 {
+        font-size: 0.9rem;
+        line-height: 1.25;
+      }
+
+      .card p {
+        font-size: 0.73rem;
+        line-height: 1.38;
+      }
+    }
   </style>
+</head>
 </head>
 <body>
   <div class="wrap">
@@ -218,10 +370,23 @@
       <em>Disclaimer: Shared by The Moore Signal Archive LLC strictly for educational purposes. We are not licensed financial advisors, and nothing here is financial, tax, or legal advice. Linked videos belong to their creators—always do your own research first!</em>
     </div>
 
+        <!-- Companion Pocket Memoir Banner -->
+    <div class="book-banner">
+      <div class="book-banner-copy">
+        <span class="book-kicker">📖 Companion Pocket Memoir • Available on Amazon</span>
+        <h2>Chasing Lightning</h2>
+        <p>A 15-minute, zero-jargon personal reflection guide on overcoming beginner money intimidation and building steady habits—written by Angela N. Moore.</p>
+      </div>
+      <a href="https://www.amazon.com/dp/B0HX2PDSDF" rel="noopener noreferrer" class="book-btn">
+        Get Pocket Memoir ↗
+      </a>
+    </div>
+
+
     <div class="grid-container">
 
       <!-- Card 1: Target Date Funds -->
-      <a class="card" href="https://youtu.be/tJwaYADIUJA" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/tJwaYADIUJA" rel="noopener">
         <div class="card-top"><span class="badge-num">01 // AUTOPILOT</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -233,7 +398,7 @@
       </a>
 
       <!-- Card 2: Credit Scores -->
-      <a class="card" href="https://www.youtube.com/watch?v=NBTHO1wrh1Y" target="_blank" rel="noopener">
+      <a class="card" href="https://www.youtube.com/watch?v=NBTHO1wrh1Y" rel="noopener">
         <div class="card-top"><span class="badge-num">02 // BASICS</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -245,7 +410,7 @@
       </a>
 
       <!-- Card 3: Roth IRA -->
-      <a class="card" href="https://www.youtube.com/shorts/8LS7pPyyvZ0" target="_blank" rel="noopener">
+      <a class="card" href="https://www.youtube.com/shorts/8LS7pPyyvZ0" rel="noopener">
         <div class="card-top"><span class="badge-num">03 // 60-SEC SHORT</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -257,7 +422,7 @@
       </a>
 
       <!-- Card 4: Opening a Roth IRA -->
-      <a class="card" href="https://youtu.be/488hvi74HOI" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/488hvi74HOI" rel="noopener">
         <div class="card-top"><span class="badge-num">04 // WALKTHROUGH</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -269,7 +434,7 @@
       </a>
 
       <!-- Card 5: Types of 401(k)s -->
-      <a class="card" href="https://youtu.be/fEH8hToATFw" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/fEH8hToATFw" rel="noopener">
         <div class="card-top"><span class="badge-num">05 // WORKPLACE</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -281,7 +446,7 @@
       </a>
 
       <!-- Card 6: 401(k) Investments -->
-      <a class="card" href="https://youtu.be/gnkIdUWXv1U" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/gnkIdUWXv1U" rel="noopener">
         <div class="card-top"><span class="badge-num">06 // STRATEGY</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -293,7 +458,7 @@
       </a>
 
       <!-- Card 7: 401(k) Matching -->
-      <a class="card" href="https://www.youtube.com/watch?v=ZhQXKgKUTPk&t=8s" target="_blank" rel="noopener">
+      <a class="card" href="https://www.youtube.com/watch?v=ZhQXKgKUTPk&t=8s" rel="noopener">
         <div class="card-top"><span class="badge-num">07 // FREE MONEY</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -305,7 +470,7 @@
       </a>
 
       <!-- Card 8: Index Funds -->
-      <a class="card" href="https://youtu.be/WpOtrjnRjXQ" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/WpOtrjnRjXQ" rel="noopener">
         <div class="card-top"><span class="badge-num">08 // CORE</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -316,20 +481,20 @@
         <p>Owning a slice of the whole market with low fees</p>
       </a>
 
-      <!-- Card 9: VTSAX Index Fund -->
-      <a class="card" href="https://youtu.be/gSnpB9umYgE" target="_blank" rel="noopener">
-        <div class="card-top"><span class="badge-num">09 // SPOTLIGHT</span><span class="play-pill">▶ Watch</span></div>
+      <!-- Card 9: Debt to Dreams -->
+      <a class="card" href="https://www.youtube.com/watch?v=ixbPE0YZuHw" rel="noopener noreferrer">
+        <div class="card-top"><span class="badge-num">09 // ROADMAP</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" stroke="#ffd166"/>
           </svg>
         </div>
-        <h2>VTSAX Index Fund</h2>
-        <p>How a total stock market index fund works in practice</p>
+        <h2>Debt to Dreams: 7 Steps</h2>
+        <p>Assessing your numbers, tackling debt &amp; building a safety net</p>
       </a>
 
       <!-- Card 10: The Latte Factor Book -->
-      <a class="card" href="https://youtu.be/fYoGeRtviio" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/fYoGeRtviio" rel="noopener">
         <div class="card-top"><span class="badge-num">10 // BOOK CLUB</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -341,7 +506,7 @@
       </a>
 
       <!-- Card 11: Brokerage Accounts -->
-      <a class="card" href="https://youtu.be/HX3-HkcU51c" target="_blank" rel="noopener">
+      <a class="card" href="https://youtu.be/HX3-HkcU51c" rel="noopener">
         <div class="card-top"><span class="badge-num">11 // FLEXIBLE</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -353,7 +518,7 @@
       </a>
 
       <!-- Card 12: Mutual Funds vs. ETFs -->
-      <a class="card" href="https://www.youtube.com/watch?v=owBIZffcmF8&ab_channel=JoshuaMayo" target="_blank" rel="noopener">
+      <a class="card" href="https://www.youtube.com/watch?v=owBIZffcmF8&ab_channel=JoshuaMayo" rel="noopener">
         <div class="card-top"><span class="badge-num">12 // COMPARE</span><span class="play-pill">▶ Watch</span></div>
         <div class="svg-box">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -368,7 +533,7 @@
 
     <div class="status-bar">
       STATUS: ARCHIVAL INDEX ONLINE // CURATED BY
-      <a href="https://cyber-chic.github.io/themoorearchive/studio" target="_blank" rel="noopener noreferrer">THE MOORE SIGNAL ARCHIVE LLC</a>
+      <a href="https://cyber-chic.github.io/themoorearchive/studio" rel="noopener noreferrer">THE MOORE SIGNAL ARCHIVE LLC</a>
     </div>
   </div>
 </body>
