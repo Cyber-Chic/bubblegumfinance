@@ -247,7 +247,7 @@
       text-align: center;
     }
 
-    .status-bar {
+     .status-bar {
       margin-top: 34px;
       padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -263,6 +263,135 @@
       text-decoration: none;
       font-weight: 700;
     }
+
+    /* Desktop Side-by-Side Split for Top Banners */
+       /* Desktop Side-by-Side Synced Intro Cards */
+    .intro-banners {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    /* Left Card: Chasing Lightning */
+    .book-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(255, 121, 198, 0.10) 0%, rgba(18, 22, 38, 0.96) 55%, rgba(255, 209, 102, 0.10) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 0;
+    }
+
+    .book-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.45;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 5px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .book-banner h2,
+    .disclaimer-banner h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .book-banner p,
+    .disclaimer-banner p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .book-btn {
+      flex-shrink: 0;
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ffd166 0%, #ff79c6 100%);
+      color: #090b12;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .book-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .book-footer {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 209, 102, 0.20);
+    }
+
+
+    /* Right Card: About This Index */
+    .disclaimer-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pink);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 0;
+    }
+
+    .disclaimer-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.45;
+      color: var(--pink);
+      background: var(--pink-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-banner em {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      display: block;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 780px) {
+      .intro-banners {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+
 
     /* Mobile-Only Polish (Desktop stays untouched) */
     @media (max-width: 560px) {
@@ -350,8 +479,9 @@
       }
     }
   </style>
+
 </head>
-</head>
+
 <body>
   <div class="wrap">
     <header>
@@ -365,21 +495,32 @@
       </nav>
     </header>
 
-    <div class="disclaimer-banner">
-      <strong>About This Index:</strong> Bubblegum Finance curates free, beginner-friendly videos to make core personal finance topics—like retirement accounts, employer matches, and index funds—easy to explore in minutes.
-      <em>Disclaimer: Shared by The Moore Signal Archive LLC strictly for educational purposes. We are not licensed financial advisors, and nothing here is financial, tax, or legal advice. Linked videos belong to their creators—always do your own research first!</em>
-    </div>
+    <div class="intro-banners">
 
-        <!-- Companion Pocket Memoir Banner -->
-    <div class="book-banner">
-      <div class="book-banner-copy">
-        <span class="book-kicker">📖 Companion Pocket Memoir • Available on Amazon</span>
-        <h2>Chasing Lightning</h2>
-        <p>A 15-minute, zero-jargon personal reflection guide on overcoming beginner money intimidation and building steady habits—written by Angela N. Moore.</p>
+      <!-- Left Card: Companion Pocket Memoir -->
+      <div class="book-banner">
+        <div class="book-banner-copy">
+          <span class="book-kicker">📖 Companion Pocket Memoir<br>Available on Amazon</span>
+          <h2>Chasing Lightning</h2>
+          <p>A 15-minute, zero-jargon personal reflection guide on overcoming beginner money intimidation and building steady habits—written by Angela N. Moore.</p>
+        </div>
+        <div class="book-footer">
+          <a href="https://cyber-chic.github.io/bubblegumfinance" rel="noopener noreferrer" class="book-btn">
+            Get Pocket Memoir ↗
+          </a>
+        </div>
+</div>
+
+      <!-- Right Card: About This Index & Disclaimer -->
+      <div class="disclaimer-banner">
+        <div class="disclaimer-copy">
+          <span class="disclaimer-kicker">🫧 Plain-English Curriculum<br>Free Video Library</span>
+          <h2>About This Index</h2>
+          <p>Bubblegum Finance curates free, beginner-friendly videos to make core personal finance topics—like retirement accounts, employer matches, and index funds—easy to explore in minutes.</p>
+        </div>
+        <em>Disclaimer: Shared by The Moore Signal Archive LLC strictly for educational purposes. We are not licensed financial advisors, and nothing here is financial, tax, or legal advice. Linked videos belong to their creators—always do your own research first!</em>
       </div>
-      <a href="https://www.amazon.com/dp/B0HX2PDSDF" rel="noopener noreferrer" class="book-btn">
-        Get Pocket Memoir ↗
-      </a>
+
     </div>
 
 
