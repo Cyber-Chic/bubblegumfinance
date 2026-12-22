@@ -274,16 +274,17 @@
       margin-bottom: 26px;
     }
 
-    /* Left Card: Chasing Lightning */
+    /* Left Card: Hero Anchor (Chasing Lightning) */
     .book-banner {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      background: linear-gradient(135deg, rgba(255, 121, 198, 0.10) 0%, rgba(18, 22, 38, 0.96) 55%, rgba(255, 209, 102, 0.10) 100%);
-      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.14) 0%, rgba(18, 22, 38, 0.98) 55%, rgba(255, 121, 198, 0.12) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.45);
       border-left: 4px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 209, 102, 0.08);
       border-radius: 14px;
       padding: 18px 20px;
       margin-bottom: 0;
@@ -319,17 +320,23 @@
       line-height: 1.5;
     }
 
+    .book-footer {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 209, 102, 0.22);
+    }
+
     .book-btn {
-      flex-shrink: 0;
-      display: inline-block;
+      display: block;
+      width: 100%;
+      text-align: center;
       text-decoration: none;
       background: linear-gradient(135deg, #ffd166 0%, #ff79c6 100%);
       color: #090b12;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       padding: 10px 16px;
       border-radius: 10px;
-      white-space: nowrap;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
@@ -338,23 +345,15 @@
       opacity: 0.94;
     }
 
-    .book-footer {
-      width: 100%;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 209, 102, 0.20);
-    }
-
-
-    /* Right Card: About This Index */
+    /* Right Card: Quiet Supporting Role (About This Index) */
     .disclaimer-banner {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--pink);
+      background: rgba(18, 22, 38, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 18px 20px;
       margin-bottom: 0;
@@ -390,6 +389,7 @@
         gap: 14px;
       }
     }
+
 
 
 
@@ -479,6 +479,7 @@
       }
     }
   </style>
+
 
 </head>
 
